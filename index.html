@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ayman Elkady - AI Trainer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#0a0a0a',
+                        neonGreen: '#39ff14',
+                        gold: '#FFD700',
+                        darkGray: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        html[dir="ltr"] body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glow Effects */
+        .glow-green {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-green:hover {
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
+        }
+        
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-gold:hover {
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+        }
+
+        .text-glow-green {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        /* Image Profile Styling */
+        .profile-img-container {
+            position: relative;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #39ff14, #FFD700);
+            animation: rotate-border 4s linear infinite;
+        }
+        
+        .profile-img {
+            border-radius: 50%;
+            border: 5px solid #0a0a0a;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            background-color: #1a1a1a;
+        }
+
+        /* Timeline Styles */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #39ff14;
+            border-radius: 50%;
+            top: 24px;
+            box-shadow: 0 0 10px #39ff14;
+        }
+        
+        html[dir="rtl"] .timeline-item::before {
+            right: -8px;
+        }
+        html[dir="ltr"] .timeline-item::before {
+            left: -8px;
+        }
+
+        html[dir="rtl"] .timeline-border {
+            border-right: 2px solid #333;
+        }
+        html[dir="ltr"] .timeline-border {
+            border-left: 2px solid #333;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonGreen selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-white tracking-wider">
+                        <span class="text-neonGreen">Dr.</span> Ayman
+                    </h1>
+                </div>
+                <div>
+                    <button id="langToggle" class="px-4 py-2 rounded-full bg-darkGray border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300 font-semibold text-sm">
+                        English
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12 min-h-screen">
+        <div class="flex-1 text-center lg:text-start flex flex-col items-center lg:items-start gap-6">
+            <h2 class="text-xl md:text-2xl text-gold font-semibold" data-i18n="hero_greeting">مرحباً، أنا</h2>
+            <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight" data-i18n="hero_name">
+                د. أيمن القاضي
+            </h1>
+            <h3 class="text-2xl md:text-3xl text-neonGreen font-bold text-glow-green" data-i18n="hero_title">
+                مدرب ذكاء اصطناعي ومؤسس أكاديمية AI Smart
+            </h3>
+            <p class="text-gray-400 text-lg max-w-2xl mt-4 leading-relaxed" data-i18n="about_text">
+                مدرب ومستشار ذكاء اصطناعي موجه نحو تحقيق النتائج، أمتلك سجلاً حافلاً في تمكين الأفراد والمؤسسات من تبني تقنيات الذكاء الاصطناعي التوليدي، وأعمل على تصميم مناهج تسد الفجوة بين قدرات الذكاء الاصطناعي والتطبيق العملي.
+            </p>
+            
+            <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-6">
+                <a href="https://iwtsp.com/201010391353" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-neonGreen text-black font-bold rounded-lg glow-green text-lg">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <span data-i18n="hero_btn_wa">تواصل معي عبر واتساب</span>
+                </a>
+                <a href="https://www.facebook.com/watch/?v=2040387609806820" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-gold text-gold font-bold rounded-lg hover:bg-gold hover:text-black transition-all duration-300 text-lg glow-gold">
+                    <i class="fas fa-tv text-xl"></i>
+                    <span data-i18n="hero_btn_tv">شاهد اللقاء التلفزيوني</span>
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex gap-6 mt-8 text-2xl">
+                <a href="https://www.linkedin.com/in/draymanelkady/" target="_blank" class="text-gray-400 hover:text-neonGreen transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/ayman.kady1/?locale=ar_AR" target="_blank" class="text-gray-400 hover:text-neonGreen transition-colors"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61576610901405" target="_blank" title="AI Smart Academy" class="text-gray-400 hover:text-gold transition-colors"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center lg:justify-end w-full max-w-sm lg:max-w-md">
+            <div class="profile-img-container shadow-[0_0_50px_rgba(57,255,20,0.3)]">
+                <img src="https://i.postimg.cc/BZgbVWSg/Make-him-look-202511150001.png" alt="Dr Ayman Elkady" class="profile-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Training Section -->
+    <section class="py-20 bg-darkGray px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 text-white tracking-wide">
+                <span class="text-gold text-glow-gold" data-i18n="exp_heading">الخبرات والمحاضرات</span>
+            </h2>
+
+            <div class="relative timeline-border">
+                
+                <!-- Exp 1 -->
+                <div class="timeline-item relative px-8 py-4 mb-8">
+                    <div class="bg-black border border-gray-800 p-6 rounded-xl hover:border-neonGreen transition-colors duration-300 group">
+                        <span class="text-gold text-sm font-bold mb-2 block" data-i18n="exp_1_date">يناير 2025 - الحاضر</span>
+                        <h3 class="text-2xl font-bold text-white group-hover:text-neonGreen transition-colors" data-i18n="exp_1_title">مؤسس وكبير المدربين</h3>
+                        <h4 class="text-lg text-gray-400 mb-4" data-i18n="exp_1_org">أكاديمية AI Smart (Ai Smart Academy)</h4>
+                        <p class="text-gray-300 leading-relaxed" data-i18n="exp_1_desc">
+                            تأسيس وإدارة أكاديمية تدريب متخصصة مكرسة للارتقاء بالمهارات المهنية في مجال الذكاء الاصطناعي التطبيقي. تقديم محتوى علمي متطور يناسب مختلف القطاعات.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="timeline-item relative px-8 py-4 mb-8">
+                    <div class="bg-black border border-gray-800 p-6 rounded-xl hover:border-neonGreen transition-colors duration-300 group">
+                        <span class="text-gold text-sm font-bold mb-2 block" data-i18n="exp_2_date">2023 - 2025</span>
+                        <h3 class="text-2xl font-bold text-white group-hover:text-neonGreen transition-colors" data-i18n="exp_2_title">محاضر ومدرب ذكاء اصطناعي</h3>
+                        <h4 class="text-lg text-gray-400 mb-4" data-i18n="exp_2_org">الجامعات المصرية الرائدة</h4>
+                        <p class="text-gray-300 leading-relaxed" data-i18n="exp_2_desc">
+                            تقديم ندوات ومحاضرات تدريبية حول تبني تقنيات الذكاء الاصطناعي وتطبيقاته في الممارسة المهنية والأتمتة في جامعات: طنطا، المنيا، المنصورة الجديدة، العريش، 6 أكتوبر، ومدينة السادات.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Exp 3 -->
+                <div class="timeline-item relative px-8 py-4 mb-8">
+                    <div class="bg-black border border-gray-800 p-6 rounded-xl hover:border-neonGreen transition-colors duration-300 group">
+                        <span class="text-gold text-sm font-bold mb-2 block" data-i18n="exp_3_date">2023 - 2025</span>
+                        <h3 class="text-2xl font-bold text-white group-hover:text-neonGreen transition-colors" data-i18n="exp_3_title">مدرب ذكاء اصطناعي للشركات</h3>
+                        <h4 class="text-lg text-gray-400 mb-4" data-i18n="exp_3_org">شركة شمول (العميل: معادن) | أكاديمية سكاي | Pharmacademy</h4>
+                        <p class="text-gray-300 leading-relaxed" data-i18n="exp_3_desc">
+                            تصميم وتقديم برامج مكثفة في الذكاء الاصطناعي لمتخصصي الموارد البشرية، المعلمين، والممارسين الصحيين (DR.AI) بهدف تعزيز الإنتاجية، الأتمتة، وكتابة الأوامر (Prompt Engineering).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Skills -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Education -->
+            <div class="bg-darkGray p-8 rounded-2xl border border-gray-800">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fas fa-user-graduate text-3xl text-gold"></i>
+                    <h2 class="text-3xl font-bold text-white" data-i18n="edu_heading">الخلفية التعليمية</h2>
+                </div>
+                <ul class="space-y-4 text-gray-300">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-neonGreen mt-1"></i>
+                        <span data-i18n="edu_1">بكالوريوس صيدلة، جامعة الإسكندرية (2011)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-neonGreen mt-1"></i>
+                        <span data-i18n="edu_2">دبلوم المبيعات والتسويق، الأكاديمية العربية للعلوم والتكنولوجيا (2023)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-neonGreen mt-1"></i>
+                        <span data-i18n="edu_3">دبلوم إدارة الجودة، الأكاديمية اللوجستية (2022)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Core Skills -->
+            <div class="bg-darkGray p-8 rounded-2xl border border-gray-800">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fas fa-brain text-3xl text-neonGreen"></i>
+                    <h2 class="text-3xl font-bold text-white" data-i18n="skills_heading">المهارات الأساسية</h2>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-black border border-neonGreen text-neonGreen rounded-full text-sm font-semibold">Generative AI</span>
+                    <span class="px-4 py-2 bg-black border border-neonGreen text-neonGreen rounded-full text-sm font-semibold">Prompt Engineering</span>
+                    <span class="px-4 py-2 bg-black border border-gold text-gold rounded-full text-sm font-semibold">Corporate Training</span>
+                    <span class="px-4 py-2 bg-black border border-gold text-gold rounded-full text-sm font-semibold">Automation Workflows</span>
+                    <span class="px-4 py-2 bg-black border border-gray-500 text-gray-300 rounded-full text-sm font-semibold">Instructional Design</span>
+                    <span class="px-4 py-2 bg-black border border-gray-500 text-gray-300 rounded-full text-sm font-semibold">Public Speaking</span>
+                    <span class="px-4 py-2 bg-black border border-gray-500 text-gray-300 rounded-full text-sm font-semibold">Digital Marketing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact CTA -->
+    <footer class="bg-black border-t border-gray-800 py-12 text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-6 text-white" data-i18n="footer_heading">مستعد لبدء رحلة التحول الرقمي؟</h2>
+            <p class="text-gray-400 mb-8" data-i18n="footer_sub">تواصل معي اليوم لتبني أحدث تقنيات الذكاء الاصطناعي في بيئة عملك.</p>
+            <a href="https://iwtsp.com/201010391353" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-neonGreen text-black font-bold rounded-full glow-green text-lg hover:scale-105 transition-transform">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                <span data-i18n="footer_btn">تواصل عبر واتساب</span>
+            </a>
+            
+            <div class="mt-12 flex justify-center gap-6">
+                <a href="https://www.facebook.com/ayman.kady1/?locale=ar_AR" target="_blank" class="w-12 h-12 rounded-full bg-darkGray border border-gray-700 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/draymanelkady/" target="_blank" class="w-12 h-12 rounded-full bg-darkGray border border-gray-700 flex items-center justify-center text-white hover:border-neonGreen hover:text-neonGreen transition-colors">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61576610901405" target="_blank" class="w-12 h-12 rounded-full bg-darkGray border border-gray-700 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors" title="AI Smart Academy">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-gray-600 text-sm">© 2026 Dr. Ayman Elkady. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Translation & Interaction -->
+    <script>
+        const translations = {
+            ar: {
+                langBtn: "English",
+                hero_greeting: "مرحباً، أنا",
+                hero_name: "د. أيمن القاضي",
+                hero_title: "مدرب ذكاء اصطناعي ومؤسس أكاديمية AI Smart",
+                about_text: "مدرب ومستشار ذكاء اصطناعي موجه نحو تحقيق النتائج، أمتلك سجلاً حافلاً في تمكين الأفراد والمؤسسات من تبني تقنيات الذكاء الاصطناعي التوليدي، وأعمل على تصميم مناهج تسد الفجوة بين قدرات الذكاء الاصطناعي والتطبيق العملي اليومي.",
+                hero_btn_wa: "تواصل معي عبر واتساب",
+                hero_btn_tv: "شاهد اللقاء التلفزيوني",
+                exp_heading: "الخبرات والمحاضرات",
+                exp_1_date: "يناير 2025 - الحاضر",
+                exp_1_title: "مؤسس وكبير المدربين",
+                exp_1_org: "أكاديمية AI Smart",
+                exp_1_desc: "تأسيس وإدارة أكاديمية تدريب متخصصة مكرسة للارتقاء بالمهارات المهنية في مجال الذكاء الاصطناعي التطبيقي. تقديم محتوى علمي متطور يناسب مختلف القطاعات.",
+                exp_2_date: "2023 - 2025",
+                exp_2_title: "محاضر ومدرب ذكاء اصطناعي",
+                exp_2_org: "الجامعات المصرية الرائدة",
+                exp_2_desc: "تقديم ندوات ومحاضرات تدريبية حول تبني تقنيات الذكاء الاصطناعي في جامعات: طنطا، المنيا، المنصورة الجديدة، العريش، 6 أكتوبر، ومدينة السادات.",
+                exp_3_date: "2023 - 2025",
+                exp_3_title: "مدرب ذكاء اصطناعي للشركات",
+                exp_3_org: "شركة شمول (العميل: معادن) | أكاديمية سكاي | Pharmacademy",
+                exp_3_desc: "تصميم وتقديم برامج مكثفة في الذكاء الاصطناعي لمتخصصي الموارد البشرية، المعلمين، والممارسين الصحيين بهدف تعزيز الإنتاجية والأتمتة.",
+                edu_heading: "الخلفية التعليمية",
+                edu_1: "بكالوريوس صيدلة، جامعة الإسكندرية (2011)",
+                edu_2: "دبلوم المبيعات والتسويق، الأكاديمية العربية للعلوم والتكنولوجيا (2023)",
+                edu_3: "دبلوم إدارة الجودة، الأكاديمية اللوجستية (2022)",
+                skills_heading: "المهارات الأساسية",
+                footer_heading: "مستعد لبدء رحلة التحول الرقمي؟",
+                footer_sub: "تواصل معي اليوم لتبني أحدث تقنيات الذكاء الاصطناعي في بيئة عملك.",
+                footer_btn: "تواصل عبر واتساب"
+            },
+            en: {
+                langBtn: "عربي",
+                hero_greeting: "Hello, I am",
+                hero_name: "Dr. Ayman Elkady",
+                hero_title: "AI Trainer & Founder of AI Smart Academy",
+                about_text: "Results-oriented AI Trainer and Consultant with a proven track record of empowering diverse workforces to adopt Generative AI technologies. I specialize in designing curricula that bridge the gap between AI capabilities and practical workflows.",
+                hero_btn_wa: "Contact via WhatsApp",
+                hero_btn_tv: "Watch TV Interview",
+                exp_heading: "Experience & Lectures",
+                exp_1_date: "Jan 2025 - Present",
+                exp_1_title: "Founder & Lead Instructor",
+                exp_1_org: "AI Smart Academy",
+                exp_1_desc: "Establishing and managing a specialized training academy dedicated to professional upskilling in Applied Artificial Intelligence. Designing comprehensive curricula for various sectors.",
+                exp_2_date: "2023 - 2025",
+                exp_2_title: "AI Trainer Lecturer",
+                exp_2_org: "Leading Egyptian Universities",
+                exp_2_desc: "Delivered specialized AI adoption seminars and lectures across leading universities including Tanta, Minya, New Mansoura, Arish, 6th of October, and Elsadat University.",
+                exp_3_date: "2023 - 2025",
+                exp_3_title: "Corporate AI Trainer",
+                exp_3_org: "Shomoul Company (MAADEN) | Sky Academy | Pharmacademy",
+                exp_3_desc: "Designed and delivered intensive AI programs for HR professionals, educators, and healthcare providers focusing on productivity enhancement, automation, and prompt engineering.",
+                edu_heading: "Educational Background",
+                edu_1: "B.Sc. in Pharmacy, Alexandria University (2011)",
+                edu_2: "Sales & Marketing Diploma, AASTMT (2023)",
+                edu_3: "Quality Management Diploma, Logistic Academy (2022)",
+                skills_heading: "Core Competencies",
+                footer_heading: "Ready for Digital Transformation?",
+                footer_sub: "Contact me today to empower your workforce with the latest AI technologies.",
+                footer_btn: "Contact via WhatsApp"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        const langToggleBtn = document.getElementById('langToggle');
+        
+        langToggleBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            
+            // Toggle Document Direction
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            
+            // Update Button Text
+            langToggleBtn.innerText = translations[currentLang].langBtn;
+            
+            // Update all elements with data-i18n attribute
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
